@@ -1,0 +1,72 @@
+// File: src/frontend/app.js
+import { fetchMeteoData } from './assets/meteo_data_proxy.js';
+import { displayResult } from './utils/display_utils.js';
+
+/**
+ * Fonction principale déclenchée par l'utilisateur (via le popup).
+ * @param {HTMLMediaElement} mediaElement - Le flux de données.
+ * @param {Object} geoMetadata - Coordonnées et temps.
+ */
+async function runCheck(mediaElement, geoMetadata) {
+    try {
+        // 1. Collecte du Contexte
+        const meteo_data = await fetchMeteoData(geoMetadata.lat, geoMetadata.lon);
+        
+        // 2. Construction de la Payload
+        const payload = {
+            content: { 
+                media_url: mediaElement.src, 
+                type: 'video/mp4' 
+            },
+            context: { 
+                meteo: meteo_data, 
+                luminaires_sources: ['LED_Blanc_Haut_CRI']  // Les sources doivent être détectées manuellement
+            }
+        };
+        
+        // 3. Interrogation de l'API
+        const response = await fetch('http://localhost:8000/api/analyze_content', { 
+            method: 'POST', 
+            headers: { 
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+        
+        const data = await response.json();
+        
+        // 4. Affichage du résultat
+        if (data.error) {
+            displayResult(data.error);
+        } else {
+            const scorePercentage = data.plausibility_score_P * 100;
+            const plausibility = scorePercentage < 10 ? "⚠️ FAIBLE PLAUSIBILITÉ" : 
+                                 scorePercentage < 50 ? "🤔 MEDIUM PLAUSIBILITÉ" : 
+                                 "✅ HAUTE PLAUSIBILITÉ";
+            
+            document.getElementById('result-score-P').innerText = `Score P : ${scorePercentage.toFixed(2)}% (${plausibility})`;
+            document.getElementById('report-details').innerHTML = generateReportHTML(data.violation_report);
+        }
+    } catch (error) {
+        console.error("Erreur lors de l'analyse UnRealCheck:", error);
+        displayResult("Échec de connexion au backend. Vérifiez que le serveur est en écoute sur le port 8000.");
+    }
+}
+
+// Fonction utilitaire pour générer le rapport HTML
+function generateReportHTML(report) {
+    let report_html = "<div class='report-card'>";
+    
+    // Ajout des violations détectées
+    report.forEach(item => {
+        report_html += `
+            <div class="violation-item">
+                <strong>${item.nom_check}</strong> 
+                <span style="color: red; font-weight: bold;">${item.suspect.toFixed(3)}</span>
+            </div>`;
+    });
+    
+    report_html += "</div>";
+    return report_html;
+}
