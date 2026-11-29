@@ -1,0 +1,50 @@
+# File: src/backend/api/api_router.py
+from fastapi import APIRouter, Depends
+from typing import Dict, Any
+from pydantic import BaseModel, Field
+import numpy as np
+
+router = APIRouter()
+
+@router.post("/api/analyze_content", response_model=dict)
+async def process_content_analysis(payload: dict):
+    """
+    POINT D'ACCUEIL : Ce point orchestre l'analyse complète du contenu.
+    
+    Args:
+        payload: {
+            'content': {
+                'media_url': str,
+                'frame_data': np.ndarray,
+            },
+            'context': {
+                'meteo': {...},
+                'luminaires_sources': list[str],
+            }
+        }
+    """
+    try:
+        # 1. 🏗️ Phase de Structuration du Contexte
+        meteo_context = MeteoContexte(**payload['context']['meteo'])
+        context_filter = ContextualFilter(meteo_context, luminaire_db)
+        params_attendu = context_filter.calculer_params_attendu()
+        
+        # 2. 🔬 Phase Physique - Exécution des Checks (Le Calcul)
+        checks_actifs = load_all_checks()
+        scores_history = []
+        
+        for check in checks_actifs:
+            score = check(payload['frame'], payload['context'], params_attendu)
+            observateur.scores.append(score)
+        
+        # 3. 🧠 Phase de Diagnostic - Fusion et Score P
+        final_plausibility_score = devinos.diagnostiquer(scores_history)
+        
+        # 4. Retourner le score final et le rapport
+        return {
+            "plausibility_score_P": round(final_plausibility_score, 4),
+            "violation_report": generate_violation_report(params_attendu, scores_history)
+        }
+    except Exception as e:
+        print(f"Erreur dans process_content_analysis: {e}")
+        return {"error": str(e)}
