@@ -1,0 +1,48 @@
+# File: src/backend/models/context_filter.py
+from dataclasses import dataclass
+from typing import Dict, Any
+import numpy as np
+import pandas as pd
+
+@dataclass
+class MeteoContexte:
+    visibilite_km: float  # Turbidité de l'air
+    densite_eau_relative: float  # Contraint la réfraction (prédit les halos)
+    couverture_nuage: float  # 0.0 à 1.0
+    angle_source_optimal: tuple  # (Altitude, Azimut)
+    luminaires_sources: list[str]
+
+class ContextualFilter:
+    def __init__(self, meteo_data: MeteoContexte, luminaire_db: 'LuminairesDB'):
+        self.meteo = meteo_data
+        self.db = luminaire_db
+
+    def calculer_params_attendu(self) -> dict:
+        """
+        Conversion des données en intervalles de confiance (CI) et distributions.
+        Ceci est le cœur de la plausibilité globale.
+        """
+        params = {}
+        
+        # 1. Contrainte Météo : Météo -> Distribution spatio-temporelle
+        # Au lieu d'une valeur fixe, utiliser une distribution normale pour les CI
+        def normal_cvd(mu, sigma):
+            return f"Normal(μ={mu:.2f}, σ={sigma:.2f})"
+        
+        # Calculer distributions basées sur le contexte METAR
+        params['source_luminosite_ci'] = normal_cvd(
+            self.meteo.get_global_source_type().split('_')[0], 1.0)
+        
+        # 2. Contrainte Spectrale : LuminairesDB -> Signature de couleur attendue
+        sources_signature = []
+        for source_id in self.meteo.luminaires_sources:
+            sig = self.db.get_signature(source_id)
+            if sig:
+                sources_signature.append(sig['spectral_profile'])
+        
+        params['spectral_signature_ci'] = f";".join(sources_signature)
+        
+        # 3. Contrainte Physique : Météo + Sources -> Contraintes de contraste
+        params['contrast_ci'] = normal_cvd(0.4, 0.15) if self.meteo.couverture_nuage > 0.8 else normal_cvd(0.7, 0.2)
+        
+        return params
