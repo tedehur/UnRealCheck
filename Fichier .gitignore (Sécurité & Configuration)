@@ -1,0 +1,74 @@
+# UnRealCheck-Engine - .gitignore V1.0
+
+# Python Backend
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.so
+*.egg-info/
+env/
+venv/
+.venv/
+.env/
+*.log
+*~
+
+# Frontend JavaScript
+node_modules/
+dist/
+build/
+.cache/
+*.swp
+*.swo
+.projector/
+npm-debug.log*
+yarn-error.log
+.npm/
+.yarn-integrity
+
+# Extension Edge
+*.crx
+*.xpi
+.manifest.json.backup
+chrome.*.json
+
+# Documentation PDF
+Whitepaper_V1.0.pdf.bak
+*.pdf
+
+# IDE & Éditions
+.idea/
+.vscode/settings.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# Variables d'environnement et Keys
+.env.local
+.env.test
+credentials.json
+config/*.json
+
+# Logs de production
+backend/logs/
+frontend/logs/
+
+# Tests CI
+pytest_cache/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
+
+# Docker
+Dockerfile.prod
+docker-compose.yml.backup
+
+# Données internes
+backend/.secrets
+metadata/
+
+# Outils spécifiques
+.gitignore
+README.md.bak
