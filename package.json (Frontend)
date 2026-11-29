@@ -1,0 +1,22 @@
+{
+  "name": "unrealcheck-frontend",
+  "version": "1.0.0",
+  "description": "Client Collector pour UnRealCheck - Extension Edge",
+  "scripts": {
+    "start": "webpack serve --mode development --watch",
+    "build": "webpack --mode production",
+    "test": "jest --coverage",
+    "lint": "eslint src/"
+  },
+  "dependencies": {
+    "axios": "^1.6.8",
+    "pino": "^8.19.0",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0",
+    "webpack": "^5.76.0",
+    "jest": "^29.0.0"
+  }
+}
