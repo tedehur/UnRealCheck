@@ -1,0 +1,38 @@
+.PHONY: all build test-backend test-frontend api-serve setup deploy
+
+# --- Configuration ---
+PY_VER := python3
+NPM_PKG := npm
+PY_CMD := $(PY_VER) -m venv --deactivate
+MAKE_OPTS = -j4
+
+all: build
+
+build: frontend-build backend-build
+	@echo "============================================"
+	@echo "✅ BUILD COMPLET DE L'ARCHITECTURE UNREALCHECK."
+	@echo "============================================"
+
+setup: requirements.txt package.json makefile
+	cd src/backend && $(MAKE) install-requirements
+	cd src/frontend && $(MAKE) install-npm
+
+frontend-build:
+	cd src/frontend && $(NPM_PKG) run build --mode production
+
+backend-build:
+	cd src/backend && $(PY_CMD) -m pip install -r requirements.txt
+
+test-backend:
+	pytest src/backend/tests/ --cov=src/backend/models/check_spec.py \
+		--cov-report=xml/cov_backend.xml
+
+test-frontend:
+	cd src/frontend && $(NPM_PKG) test --coverage
+
+api-serve:
+	cd src/backend && uvicorn api_router:app --reload \
+		--host 0.0.0.0 --port 8000
+
+deploy: backend-build frontend-build
+	echo "Déploiement : Backend + Frontend compilés"
