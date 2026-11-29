@@ -1,0 +1,29 @@
+# File: src/backend/api_middleware.py
+from typing import Dict, Any
+
+def validate_payload(payload: dict) -> bool:
+    """Vérifie que tous les paramètres requis sont présents."""
+    required_keys = ['content', 'context', 'meteo']
+    
+    if not all(key in payload for key in required_keys):
+        return False
+    
+    # Vérification des métadonnées contextuelles
+    meteo_required = ['visibilite_km', 'densite_eau_relative', 'couverture_nuage']
+    if not all(key in payload['context']['meteo'] for key in meteo_required):
+        return False
+    
+    return True
+
+def sanitize_data(data: dict) -> dict:
+    """Nettoie les données avant de les soumettre aux modules."""
+    cleaned = {}
+    for key, value in data.items():
+        if isinstance(value, (list, dict)):
+            cleaned[key] = list(map(lambda x: str(x), value)) if isinstance(value, list) else value
+        else:
+            try:
+                cleaned[key] = float(value)
+            except:
+                cleaned[key] = str(value)
+    return cleaned
