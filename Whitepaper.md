@@ -112,7 +112,7 @@ Le projet `UnRealCheck-Engine` est structuré pour être cloné, déployé et ma
 ```text
 📁 UnRealCheck-Engine/
 │   ├── README.md                          # Le Pitch Principal
-│   ├── Whitepaper_V1.0.pdf               # Ce document (Théorie)
+│   ├── Whitepaper_V1.0.md               # Ce document (Théorie)
 │   ├── requirements.txt                   # Dépendances Python (FastAPI, PyTorch)
 │   └── package.json                       # Dépendances Frontend (npm)
 │
