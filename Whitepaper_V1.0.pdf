@@ -1,0 +1,95 @@
+# UnRealCheck: Le Moteur de Vérification de Plausibilité Probabiliste
+## Livre Blanc Complet – Version V1.0  
+*Octobre 2025 – Statut Production Prête*
+
+---
+
+## Table des Matières
+
+| # | Section | Page |
+|---|---------|------|
+| I | Résumé Exécutif | 1-2 |
+| II | Le Problème Actuel : Détection Réactive | 3-4 |
+| III | Cadre Théorique : Manifold de la Vérité Probabiliste | 5-7 |
+| IV | Architecture Technique : Vérificateur de Cohérence en 3 Couches | 8-12 |
+| V | Implémentation & Stack Technique | 13-16 |
+| VI | Tests & Validation Critique | 17-19 |
+| VII | Structure du Dépôt GitHub | 20-25 |
+
+---
+
+## I. Résumé Exécutif
+
+**Les systèmes de détection de deepfakes actuels sont fondementalement réactifs.** Ils détectent des artefacts statistiques (compression, bruits) une fois qu'une fraude a été produite. Cette approche est vulnérable car l'amélioration des générateurs d'attaque permet simplement de combler ces failles.
+
+**UnRealCheck propose une refonte architecturale radicale :** passer de la détection des pixels à la vérification des lois fondamentales. Notre moteur quantifie la **distance entre le contenu analysé et l'espace de la vérité autorisée par les lois physiques, environnementales et industrielles**.
+
+Le système ne se contente pas de dire *"C'est faux."* Il répond :  
+*"La probabilité que ce contenu ait été capturé dans ce contexte est de P < 1%."*
+
+---
+
+## II. Le Problème Actuel : Détection Réactive
+
+### 2.1 L'Échec Statistique
+Les outils actuels s'appuient sur le *fingerprinting* ou les artefacts de génération. Ils fonctionnent sur un principe de signature unique :  
+**Si la trace est présente → Le contenu est faux**.  
+C'est une logique binaire qui permet à l'IA adverse de corriger ces traces.
+
+### 2.2 L'Oblivion Contextuel
+L'image n'existe pas dans le vide. Elle porte la marque du lieu, du temps et des objets environnants (lumière, météo, sources). Les systèmes actuels ignorent cette "histoire physique" du contenu en se concentrant uniquement sur la géométrie locale des pixels.
+
+### 2.3 Notre Avance Majeure
+UnRealCheck crée un modèle de contraintes où chaque élément visuel doit respecter des lois de cohérence simultanées :
+1.  **La loi physique** (lumière/réfraction)
+2.  **La loi contextuelle** (atmosphère/temps)
+3.  **La loi industrielle** (signature lumineuse du luminaire)
+
+---
+
+## III. Cadre Théorique : Manifold de la Vérité Probabiliste
+
+### 3.1 Le Manifold de la Vérité
+La vérité d'une scène capturée est un point unique dans un espace mathématique appelé **le Manifold de la Vérité**. Pour qu'un contenu soit authentique, il doit se situer non seulement dans un voisinage physique réaliste, mais aussi dans un voisinage contextuel.
+
+### 3.2 Les Modules de Projection de Plausibilité
+Notre innovation est de traiter chaque contrainte comme un Module de Projection de Plausibilité qui génère une valeur **P** (Plausibilité) :
+
+1.  **Projection Physique** : Mesure la cohérence des relations spatiales (lois d'optique, lois de la lumière).
+2.  **Projection Contextuelle (METAR/LuminairesDB)** : Module la physique en fonction de l'environnement réel.
+3.  **Projection Probabiliste** : Les données brutes ne sont plus traitées comme des valeurs fixes, mais comme des **Intervales de Confiance (CI)** ou distributions gaussiennes N(μ, σ) pour prendre en compte les incertitudes naturelles du monde réel.
+
+### 3.3 Le Shift vers la Plausibilité Stochastique
+Le système ne calcule plus une erreur d'ajustement ($Error_{physique}$), mais un score de **Co-occurrence Bayésienne**. La défaillance d'un seul check n'est pas suffisante pour confirmer la fraude ; c'est seulement si le contenu est statiquement impossible avec les autres checks et le contexte global (Météo + Luminaire) qu'il déclenche une alerte.
+
+**Score de Plausibilité P :**
+| Score | Signification | Action Requise |
+|-------|---------------|-----------------|
+| P < 1% | Faible Plausibilité → Contenu Synthétique | Bloquer / Investiguer |
+| 1% ≤ P < 50% | Moyenne Plausibilité → Contenu Incertain | Vérifier |
+| P ≥ 50% | Haute Plausibilité → Contenu Réel ou Bien Rendu | Approuver |
+
+---
+
+## IV. Architecture Technique : Vérificateur de Cohérence en 3 Couches
+
+### 4.1 Infrastructure Backend (Python/FastAPI)
+
+```mermaid
+flowchart TB
+    subgraph infrastructure[Infrastructure Backend]
+        direction LR
+        A[Backend Python<br/>(FastAPI)]
+        B[(Base de Connaissances<br/>METAR + LuminairesDB)]
+    end
+
+    subgraph layers[Couches de Validation UnRealCheck]
+        direction TB
+        C1(UnRealCheck.CheckSpec<br/>Physique Locale)
+        C2(ContextualFilter<br/>Contexte Global)
+        C3(DevinOS.Engine<br/>Diagnostic P)
+    end
+
+    infrastructure -->|Payload JSON| layers
+    layers --> C1 -->|Score D Physique| C3
+    C2 -->|Contraintes Probabilistes| C1
