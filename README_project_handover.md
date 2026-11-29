@@ -8,9 +8,9 @@
 
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
-```mermaid
-flowchart TB
-  A[Source Externe<br/>Vidéo/Image] --> B(Extension Edge Collector<br/>(JS))
+
+graph TD
+    A[Source Externe<br/>Vidéo/Image] --> B(Extension Edge Collector<br/>(JS))
     B --> C(Payload<br/>JSON)<br/>Vidéo, Contexte METAR,<br/>Sources
     C --> D[Serveur UnRealCheck<br/>(FastAPI)]
     D --> E(ContextualFilter<br/>- Distrib. Probabiliste)
@@ -18,5 +18,3 @@ flowchart TB
     F --> G(DevinOS<br/>- Diagnostic & Ponderation)
     G --> H{Résultat :<br/>Score P de Plausibilité}
     H --> I[Frontend Popup/UI]
-
-```
