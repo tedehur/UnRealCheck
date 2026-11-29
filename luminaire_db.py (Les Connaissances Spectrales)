@@ -1,0 +1,31 @@
+# File: src/backend/models/luminaire_db.py
+from dataclasses import dataclass
+
+@dataclass
+class LuminaireDB:
+    """Base de Données des Signatures Optiques Industrielles."""
+    def __init__(self):
+        self.database = {
+            "LED_Blanc_Haut_CRI": {
+                "c_ri_min": 90,
+                "spectral_profile": "Pic_3000K_Spécifique",
+                "point_spread_function_type": "PSF_NARROW",
+                "rayonnement_visible_dominant": "Bleu_Jaune_Balancee"
+            },
+            "Ampoule_Halogene": {
+                "c_ri_min": 85,
+                "spectral_profile": "Pic_2700K_RougeDominant",
+                "point_spread_function_type": "PSF_WIDE",
+                "rayonnement_visible_dominant": "Rouge_Faible_Diffusion"
+            },
+            "Ampoule_Economique_LED": {
+                "c_ri_min": 65,
+                "spectral_profile": "Pic_Bleu_Pourcentage_Faible",
+                "point_spread_function_type": "PSF_INTERMÉDIAIRE",
+                "rayonnement_visible_dominant": "Jaune_Orangé_Mélange"
+            }
+        }
+
+    def get_signature(self, model_id: str) -> dict:
+        """Récupère les contraintes physiques d'un luminaire donné."""
+        return self.database.get(model_id, None)
