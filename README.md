@@ -117,7 +117,7 @@ function test() {
 ```
 ```mermaid
 
-flowchart TD
+flowchart TB
     subgraph infrastructure[Infrastructure Backend]
         direction LR
         A["Backend Python<br/>(FastAPI)"]
