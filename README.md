@@ -238,9 +238,10 @@ flowchart TB
     E1 -->|Collecte Métadonnées| A
     D1 -->|Données Météo| C2
     D2 -->|Signature Industrielle| C2
- end
+
 
 ````
+
 ### ⚠️ Méthodologie de Test Critique
 1.  **Test de Stress Météo** : Simuler des transitions rapides de METAR pour vérifier la stabilité du `ContextualFilter`.
 2.  **Test de Charge** : Mesurer la latence globale du pipeline (doit être < 200ms).
