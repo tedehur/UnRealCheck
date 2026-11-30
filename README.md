@@ -156,7 +156,7 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
 ```mermaid
 
-graph LR
+graph TB
     A["Source Externe<br/>Vidéo/Image"] --> B("Extension Edge Collector - JS")
     B --> C{Payload:<br/>{Vidéo, Contexte METAR, Sources}"}
     C --> D["Serveur UnRealCheck<br/>(FastAPI)"]
