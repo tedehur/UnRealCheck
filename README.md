@@ -182,6 +182,24 @@ flowchart LR
 
 ````
 
+```mermaid
+flowchart TB
+    subgraph infrastructure[Infrastructure Backend]
+        direction LR
+        A[Backend Python<br/>(FastAPI)]
+        B[(Base de Connaissances<br/>METAR + LuminairesDB)]
+    end
+
+    subgraph layers[Couches de Validation UnRealCheck]
+        direction TB
+        C1(UnRealCheck.CheckSpec<br/>Physique Locale)
+        C2(ContextualFilter<br/>Contexte Global)
+        C3(DevinOS.Engine<br/>Diagnostic P)
+    end
+
+    infrastructure -->|Payload JSON| layers
+    layers --> C1 -->|Score D Physique| C3
+    C2 -->|Contraintes Probabilistes| C1
 
 
 ````
