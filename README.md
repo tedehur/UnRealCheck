@@ -168,15 +168,18 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 ````
 
 ````
+
 ```mermaid
+
 flowchart LR
     A["Source Média<br/>(Vidéo/Image)"] --> B("Edge Collector<br/>JavaScript")
     B -->|Captures Métadonnées| C{API Météo +<br/>GPS}
-    C -->|METAR/Contexte| D[Backend FastAPI<br/>(FastAPI/PyTorch)]
+    C -->|METAR/Contexte| D["Backend FastAPI<br/>(FastAPI/PyTorch)"]
     D -->|Calcul Physique| E(CheckSpec<br/>Local)
     D -->|Calcul Contextuel| F(ContextualFilter<br/>Global)
     F -->|Score P| G(UnRealCheck.Engine<br/>Plausibilité)
     G -->|Résultat %| B[Frontend Popup/UI]
+
 
 
 ````
