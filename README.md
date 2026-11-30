@@ -152,6 +152,20 @@ flowchart TB
  
 
 ```
+Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
+
+```mermaid
+graph LR
+    A["Source Externe<br/>Vidéo/Image"] --> B("Extension Edge Collector - JS")
+    B --> C{Payload:<br/>{Vidéo, Contexte METAR, Sources}}
+    C --> D[Serveur UnRealCheck<br/>(FastAPI)]
+    D --> E(ContextualFilter<br/>- Distrib. Probabiliste)
+    E --> F(CheckSpec<br/>- Calcul des Résidus)
+    F --> G(DevinOS<br/>- Diagnostic & Ponderation)
+    G --> H{Résultat :<br/>Score P de Plausibilité}
+    H --> I[Frontend Popup/UI]
+
+````
 
 ### ⚠️ Méthodologie de Test Critique
 1.  **Test de Stress Météo** : Simuler des transitions rapides de METAR pour vérifier la stabilité du `ContextualFilter`.
