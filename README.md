@@ -106,7 +106,7 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
 ```
 ```mermaid
-flowchart TB
+flowchart TD
     subgraph infrastructure[Infrastructure Backend]
         direction LR
         A[Backend Python<br/>(FastAPI)]
