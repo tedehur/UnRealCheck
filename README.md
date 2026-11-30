@@ -110,9 +110,6 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 ## 🎯 Architecture et Flux de Données
 
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
-
-```
-
 ```mermaid
 
 flowchart TD
