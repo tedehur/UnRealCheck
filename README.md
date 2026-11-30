@@ -115,6 +115,7 @@ function test() {
   console.log("notice the blank line before this function?");
 }
 ```
+
 ```mermaid
 
 flowchart TB
@@ -164,6 +165,8 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 ## 🎯 Architecture et Flux de Données
 
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
+
+````
 
 ```mermaid
 flowchart TB
