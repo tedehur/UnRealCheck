@@ -1,8 +1,8 @@
 # 📋 Guide de Passation de Projet - UnRealCheck Core Engine
 
-**Objectif :** Transférer la propriété du système à une nouvelle équipe de développement.
-**Statut actuel :** MVP (Minimum Viable Product) - Architecture fonctionnelle complète.
-**Risque majeur :** La dépendance au savoir expert et la performance en temps réel.
+* **Objectif :** Transférer la propriété du système à une nouvelle équipe de développement.
+* **Statut actuel :** MVP (Minimum Viable Product) - Architecture fonctionnelle complète.
+* **Risque majeur :** La dépendance au savoir expert et la performance en temps réel.
 
 ## 🎯 Architecture et Flux de Données
 
