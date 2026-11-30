@@ -29,7 +29,9 @@ git clone <URL-du-dépôt>
 cd un-real-check-engine
 make setup        # Installe les dépendances
 make api-serve    # Lance le moteur de diagnostic sur port 8000
+
 ````
+
 ## 📚 Documentation Complète
 *   **README_setup.md** : Guide d'installation et de développement
 *   **Whitepaper_V1.0.md** : Le Livre Blanc complet avec la théorie probabiliste
@@ -47,7 +49,9 @@ Voici le dépôt complet prêt à être partagé et déployé. Copiez chaque sec
 ## 🛡️ Racine du Dépot (`UnRealCheck-Engine/`)
 
 ### 1. README.md
+
 ```markdown
+
 # 🛡️ UnRealCheck: The Multidimensional Plausibility Engine
 
 **UnRealCheck** est un moteur de vérification de plausibilité conçu pour surpasser les systèmes de détection de deepfakes et de contenu synthétique réactifs. Notre système ne recherche pas les artefacts statistiques ; il quantifie la *violation des lois physiques* et *contextuelles* de la réalité.
@@ -72,11 +76,13 @@ Au lieu d'un simple verdict "Vrai/Faux", nous fournissons un **Score de Plausibi
 ## 🚀 Comment Démarrer (Installation)
 
 ```bash
+
 # Prérequis : Python 3.10+, Node.js, GPU
 git clone <URL-du-dépôt>
 cd un-real-check-engine
 make setup        # Installe les dépendances
 make api-serve    # Lance le moteur de diagnostic sur port 8000
+
 ```
 
 ## 📚 Documentation Complète
@@ -94,6 +100,7 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 
 ### 3. README_project_handover.md
 ```markdown
+
 # 📋 Guide de Passation de Projet - UnRealCheck Core Engine
 
 **Objectif :** Transférer la propriété du système à une nouvelle équipe de développement.
@@ -105,7 +112,9 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
 ```
+
 ```mermaid
+
 flowchart TD
     subgraph infrastructure[Infrastructure Backend]
         direction LR
@@ -168,6 +177,7 @@ torch>=2.0.0  # Calculs tensoriels pour optimisation GPU
 pandas>=1.5.0
 # Ajout pour l'accélération matérielle :
 websockets>=11.0
+
 ```
 
 ---
