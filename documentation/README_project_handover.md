@@ -17,7 +17,7 @@ graph LR
     E --> F(CheckSpec<br/>- Calcul des Résidus)
     F --> G(DevinOS<br/>- Diagnostic & Ponderation)
     G --> H{Résultat :<br/>Score P de Plausibilité}
-    H --> I[Frontend Popup/UI]
+    H --> I"[Frontend Popup/UI"]
 end
 
 ````
