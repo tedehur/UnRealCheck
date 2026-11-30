@@ -41,25 +41,29 @@ UnRealCheck quantifie la **probabilité de plausibilité P** d'un contenu média
 ````
 ## 🚀 Instructions de Démarrage (5 Minutes)
 Clonez le dépôt :
-
+````
 git clone <URL-du-dépôt>
 cd un-real-check-engine
+````
 Installez les dépendances :
-
+````
 pip install -r requirements.txt
 npm install
+````
 Lancez le Backend (Port 8000) :
-
+````
 uvicorn src.backend.api_router:app --reload --host 0.0.0.0 --port 8000
+````
 Installez l'Extension Edge (Chrome/Edge) :
-
+````
 Ouvrez chrome://extensions → "Mode Développeur" → Charger depuis fichier extension.crx
+````
 Testez : Visitez une page avec un contenu médiatique et cliquez sur l'icône de l'extension pour voir le Score P affiché.
 
 ## 📝 Documentation Complète
-Whitepaper V1.0 : Théorie probabiliste et architecture
-README_Tech.md : Architecture, Stack & Workflow
-README_Project_Handover : Guide complet de passation
+*  **Whitepaper V1.0** : Théorie probabiliste et architecture
+*  **README_Tech.md** : Architecture, Stack & Workflow
+*  **README_Project_Handover** : Guide complet de passation
 Makefile : Scripts de build/test/deploy
 ## 📜 Licence
 MIT License (Version 1.0) - Propriété Intellectuelle Collective
