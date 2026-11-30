@@ -24,11 +24,12 @@ graph LR
 
 
 
-⚠️ Méthodologie de Test Critique
+## ⚠️ Méthodologie de Test Critique
 * **Test de Stress Météo :** Simuler des transitions rapides de METAR pour vérifier la stabilité du ContextualFilter.
 * **Test de Charge :** Mesurer la latence globale du pipeline (doit être < 200ms).
 * **Maintenance du Savoir :** Tout ajout d'une nouvelle source lumineuse ou règle physique doit passer par le processus de validation de la doctrine.
-🏗️ Comment Développer de Nouvelles Fonctionnalités
+
+## 🏗️ Comment Développer de Nouvelles Fonctionnalités
 Niveau	Complexité	Action Requise	Impact
 Alpha	Facile	Ajout d'un nouveau CheckSpec	Basique : Nouvelle loi physique connBeta	Moyen	Améliorer le ContextualFilter	Moyen : Nouvelles sources de données externes
 Gamma	Expert	Développer des mécaniques graphiques	Avancé : Corpus de connaissances graphiques
