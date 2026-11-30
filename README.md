@@ -110,13 +110,17 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
-
+```
+function test() {
+  console.log("notice the blank line before this function?");
+}
+```
 ```mermaid
 
 flowchart TD
     subgraph infrastructure[Infrastructure Backend]
         direction LR
-        A[Backend Python<br/>(FastAPI)]
+        A["Backend Python<br/>(FastAPI)"]
         B[(Base de Connaissances<br/>METAR + LuminairesDB)]
     end
 
