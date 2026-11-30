@@ -166,15 +166,40 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
 ```mermaid
-graph TD
-    A[Source Externe<br/>Vidéo/Image] --> B(Extension Edge Collector<br/>(JS))
-    B --> C(Payload:<br/>Vidéo,<br/>Contexte METAR,<br/>Sources)
-    C --> D[Serveur UnRealCheck<br/>(FastAPI)]
-    D --> E(ContextualFilter<br/>- Distrib. Probabiliste)
-    E --> F(CheckSpec<br/>- Calcul des Résidus)
-    F --> G(DevinOS<br/>- Diagnostic & Ponderation)
-    G --> H{Résultat :<br/>Score P}
-    H --> I[Frontend Popup/UI]
+flowchart TB
+    subgraph infrastructure[Infrastructure Backend]
+        direction LR
+        A[Backend Python<br/>(FastAPI)]
+        B[(Base de Connaissances<br/>METAR + LuminairesDB)]
+    end
+
+    subgraph layers[Couches de Validation]
+        direction TB
+        C1(UnRealCheck.CheckSpec<br/>- Physique Locale)
+        C2(ContextualFilter<br/>- Contexte Global)
+        C3(DevinOS.Engine<br/>- Diagnostic P)
+    end
+
+    subgraph frontend[Frontend Edge]
+        direction LR
+        E1[Extension Chrome/Edge<br/>(Content.js)]
+        E2[Popup UI<br/>(app.js)]
+    end
+
+    subgraph dataflows[Dépendances & Flux]
+        direction TB
+        D1{METAR/API Météo}
+        D2(LuminairesDB)
+    end
+
+    infrastructure -->|Payload| layers
+    layers --> C1
+    C1 -->|Score D Physique| C3
+    C2 -->|Contraintes Probabilistes| C1
+    E1 -->|Collecte Métadonnées| A
+    D1 -->|Données Externes| C2
+    D2 -->|SIGNEATURE INDUSTRIELLE| C2
+
 
 ````
 
