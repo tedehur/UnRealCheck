@@ -186,7 +186,7 @@ flowchart TB
     subgraph frontend[Frontend Edge]
         direction LR
         E1["Extension Chrome/Edge<br/>(Content.js)"]
-        E2[Popup UI<br/>(app.js)]
+        E2["Popup UI<br/>(app.js)"]
     end
 
     subgraph dataflows[Dépendances & Flux]
