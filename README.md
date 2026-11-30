@@ -155,7 +155,6 @@ flowchart TB
 ```
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
-```mermaid
 # 📋 Guide de Passation de Projet - UnRealCheck Core Engine
 
 **Objectif :** Transférer la propriété du système à une nouvelle équipe de développement.
