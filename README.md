@@ -166,14 +166,14 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
 ```mermaid
-graph LR
-    A[Source Externe<br/>Vidéo/Image] --> B(Extension Edge Collector - JS)
-    B --> C{Payload:<br/>{Vidéo, Contexte METAR, Sources}}
+graph TD
+    A[Source Externe<br/>Vidéo/Image] --> B(Extension Edge Collector<br/>(JS))
+    B --> C(Payload:<br/>Vidéo,<br/>Contexte METAR,<br/>Sources)
     C --> D[Serveur UnRealCheck<br/>(FastAPI)]
     D --> E(ContextualFilter<br/>- Distrib. Probabiliste)
     E --> F(CheckSpec<br/>- Calcul des Résidus)
     F --> G(DevinOS<br/>- Diagnostic & Ponderation)
-    G --> H{Résultat :<br/>Score P de Plausibilité}
+    G --> H{Résultat :<br/>Score P}
     H --> I[Frontend Popup/UI]
 
 ````
