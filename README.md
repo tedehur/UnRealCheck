@@ -186,7 +186,7 @@ flowchart LR
 flowchart TB
     subgraph infrastructure[Infrastructure Backend]
         direction LR
-        A[Backend Python<br/>(FastAPI)]
+        A["Backend Python<br/>(FastAPI)"]
         B[(Base de Connaissances<br/>METAR + LuminairesDB)]
     end
 
