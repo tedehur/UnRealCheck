@@ -182,6 +182,10 @@ flowchart LR
 
 ````
 
+## IV. Architecture Technique : Vérificateur de Cohérence en 3 Couches
+
+### 4.1 Infrastructure Backend (Python/FastAPI)
+
 ```mermaid
 flowchart TB
     subgraph infrastructure[Infrastructure Backend]
