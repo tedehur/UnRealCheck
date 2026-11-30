@@ -222,8 +222,8 @@ flowchart TB
 
     subgraph frontend[Frontend Edge Collector]
         direction LR
-        E1(Extension Chrome/Edge<br/>(Content.js))
-        E2(Popup UI<br/>(app.js))
+        E1("Extension Chrome/Edge<br/>(Content.js)")
+        E2("Popup UI<br/>(app.js)")
     end
 
     subgraph dataflows[Données & Services Externes]
