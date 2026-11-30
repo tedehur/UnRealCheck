@@ -50,7 +50,7 @@ Voici le dépôt complet prêt à être partagé et déployé. Copiez chaque sec
 
 ### 1. README.md
 
-```markdown
+
 
 # 🛡️ UnRealCheck: The Multidimensional Plausibility Engine
 
@@ -99,7 +99,6 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 ## 2. documentation/
 
 ### 3. README_project_handover.md
-```markdown
 
 # 📋 Guide de Passation de Projet - UnRealCheck Core Engine
 
@@ -110,6 +109,8 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 ## 🎯 Architecture et Flux de Données
 
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
+
+
 ```mermaid
 
 flowchart TD
@@ -144,7 +145,7 @@ flowchart TD
     E1 -->|Collecte Métadonnées| A
     D1 -->|Données Météo| C2
     D2 -->|Signature Industrielle| C2
- end
+ 
 
 ```
 
