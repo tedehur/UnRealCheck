@@ -111,10 +111,7 @@ make api-serve    # Lance le moteur de diagnostic sur port 8000
 Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 
 ```
-function test() {
-  console.log("notice the blank line before this function?");
-}
-```
+
 
 ```mermaid
 
