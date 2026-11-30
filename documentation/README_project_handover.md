@@ -18,7 +18,7 @@ graph LR
     F --> G("DevinOS<br/>- Diagnostic & Ponderation")
     G --> H{"Résultat :<br/>Score P de Plausibilité"}
     H --> I["Frontend Popup/UI"]
-end
+
 
 ````
 
