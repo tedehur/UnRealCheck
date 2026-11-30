@@ -12,7 +12,7 @@ Le flux complet de l'analyse UnRealCheck fonctionne selon cette séquence :
 graph LR
     A[Source Externe<br/>Vidéo/Image] --> B(Extension Edge Collector - JS)
     B --> C{"Payload:<br/>{Vidéo, Contexte METAR, Sources}"}
-    C --> D[Serveur UnRealCheck<br/>(FastAPI)]
+    C --> D["Serveur UnRealCheck<br/>(FastAPI)"]
     D --> E(ContextualFilter<br/>- Distrib. Probabiliste)
     E --> F(CheckSpec<br/>- Calcul des Résidus)
     F --> G(DevinOS<br/>- Diagnostic & Ponderation)
