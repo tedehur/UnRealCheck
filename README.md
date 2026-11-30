@@ -138,6 +138,7 @@ flowchart TB
     E1 -->|Collecte Métadonnées| A
     D1 -->|Données Météo| C2
     D2 -->|Signature Industrielle| C2
+ end
 
 ```
 
